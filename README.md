@@ -1,2 +1,20 @@
-# horizon-ultra
-Horizon Ultra Weather — native shader pack for Minecraft Horizon (Rust). Public beta.
+# Horizon Ultra Weather 0.8.0 — R22 public beta
+
+A native WGSL shader pack for Horizon, the Rust reimplementation, not a Java/Iris/OptiFine shader. This beta preserves standard grass geometry and textures. Components include a layered sky, volumetric cloud and sunlight treatment, wet material appearance, water/reflections/underwater optics, animated lava, camera-only motion blur, eye adaptation and local colored emissive bloom.
+
+## Install
+Obtain a legitimate compatible game installation. Use Horizon Nightly 2026-12-13, commit 7ec3f5b46c2cd06bff377e8080bffef3e7edff19, shader API 0.2, Minecraft target 26.3. Copy ONE .hshader from the GitHub release assets into shaderpacks/ beside options.txt. Select it in Options > Horizon Settings > Shader Packs. Use a separate test profile and world backup. Start with Raster on unknown hardware; RT variant is experimental and requires supported actual ray-query hardware. Do not enable both. In Shader Options reduce quality/resolution and turn expensive effects off for weak hardware. Wide emissive glow is opt-in: R22 comparison used 1.0; default 0 preserves the earlier narrow bloom. Camera-only motion blur is opt-in. No claim of DLSS, FSR generation, XeSS, path tracing, or universal GPU support.
+ 
+## Test evidence
+Frozen, pre-licence-metadata Raster R22 graphics payload: Windows / RTX 3060 Ti Vulkan, 1600x900, internal 100%, High, standalone, 5/5 screenshot checks, 14/14 fixture geometry checks. Matched physical eyes/pitch/yaw, seed 723121, clear at tick 3500. Colored glow on actual torch/glowstone/sea lantern; warm terracotta stayed non-emitting. Relative to R21B with wide bloom off: torch halo +30.12/255, gold +17.79, cyan +28.90, terracotta interior MAE 0.0024/255. The prior R21B with wide bloom ON could not be captured in the final R22 QA due to another workload. RT R22 is static/reproducible only, not natively requalified; R21B RT all-on coast and cave were tested on NVIDIA. r22-raster-* show the frozen R22 graphics payload before a metadata-only repack. No live gameplay FPS guarantee, no AMD/Intel physical GPU test.
+
+## Known issues
+Lava halo is intentionally subtle, and needs wider comparative testing; far foliage alpha/mip/LOD can shimmer and distant water still may appear flat. New engine versions, older API lines, non-NVIDIA devices and mod interactions are not certified. Native standalone precipitation uses the game's existing particles, not the separate experimental custom precipitation resource pack. This release is shader-only: no climate HMOD, precipitation RP, optional grass or dust geometry, launcher, game files or proprietary assets. Geometry and weather simulation are not replaced by a shader. No support guarantee.
+
+## Build
+Run Python 3.11+ build.py at the repository root; the two generated archives have the same file contents as the GitHub release assets; bytes are reproducible with the same Python/zlib runtime. LUTs are included as deterministic numeric data; asset-generators/ preserves generation code from the original local projects. The graphics payload is byte-identical to the frozen R22 candidate. The new package is metadata-only (licence, internal README, and manifest name/author/description/licence); checksums differ and this exact distribution ZIP has not been natively tested.
+ 
+## Attribution
+Derived from Daybreak 0.4.1 (hildlabs, MIT; original notice in LICENSE-Daybreak and inside both .hshader files), through Firlight Astra / Polaris 1.1.0 and the original Astra Rain Pass weather shader. No claim that hildlabs endorses this derivative. Project contributions: Zetnik / Astra / Kontur. See PROVENANCE.md. The project contribution licence is LicenseRef-Horizon-Ultra-Weather-NC-1.0, with original Daybreak MIT rights preserved. Free unmodified sharing and private noncommercial modification are permitted; selling and public distribution of modified covered contributions need permission. Registry review pending. Horizon/Minecraft are not affiliated with this independent pack.
+
+Source repository: https://github.com/neposredstvennok73-prog/horizon-ultra

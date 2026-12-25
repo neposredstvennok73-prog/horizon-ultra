@@ -1,0 +1,264 @@
+schema = 1
+id = "horizon_weather_rain"
+name = "Horizon Weather III - Rain Pass"
+version = "0.3.0"
+api = "0.2"
+description = "Spatial soft precipitation, wet surfaces, driven dust on arid ground, local mist and gusts. Companion precipitation resource pack is required."
+authors = ["Astra"]
+shared = ["fronts.wgsl", "wet_shared.wgsl"]
+post_opaque = true
+
+[[textures]]
+id = "weather_cells"
+file = "cells.png"
+filter = "linear"
+wrap = "repeat"
+
+[sky]
+file = "sky.wgsl"
+name = "Weather front sky"
+clouds = false
+
+[material]
+file = "material.wgsl"
+name = "Rain soaking and basin masks"
+
+[vertex]
+file = "wind.wgsl"
+name = "Directional gusts"
+
+[weather]
+file = "precipitation.wgsl"
+name = "Soft native precipitation"
+
+[[post]]
+file = "mist.wgsl"
+files = ["puddles.wgsl"]
+name = "Puddles, ripples, mist and dust"
+
+[budget]
+gpu_ms = 4.5
+
+[[materials]]
+id = 1
+sprites = ["block/*_leaves"]
+
+[[materials]]
+id = 2
+sprites = ["block/short_grass", "block/short_dry_grass", "block/fern", "block/bush", "block/dead_bush", "block/*_sapling", "block/dandelion", "block/poppy", "block/allium", "block/*_tulip", "block/wheat_stage*", "block/carrots_stage*", "block/potatoes_stage*"]
+
+[[materials]]
+id = 3
+sprites = ["block/tall_grass_bottom", "block/large_fern_bottom", "block/sunflower_bottom", "block/lilac_bottom", "block/rose_bush_bottom", "block/peony_bottom"]
+
+[[materials]]
+id = 4
+sprites = ["block/tall_grass_top", "block/large_fern_top", "block/sunflower_front", "block/sunflower_back", "block/lilac_top", "block/rose_bush_top", "block/peony_top"]
+
+[[materials]]
+id = 5
+sprites = ["block/sand", "block/red_sand"]
+
+[[materials]]
+id = 6
+sprites = ["block/*terracotta", "block/sandstone_top", "block/red_sandstone_top", "block/sandstone", "block/red_sandstone", "block/gravel", "block/coarse_dirt"]
+
+[[materials]]
+id = 7
+sprites = ["block/stone", "block/smooth_stone", "block/cobblestone", "block/stone_bricks", "block/bricks", "block/deepslate", "block/cobbled_deepslate", "block/*_concrete", "block/polished_*", "block/*_tiles", "block/*_bricks", "block/polished_blackstone"]
+
+[[materials]]
+id = 8
+sprites = ["block/grass_block_top", "block/dirt", "block/rooted_dirt", "block/mud", "block/packed_mud", "block/clay", "block/podzol_top", "block/mycelium_top", "block/dirt_path_top"]
+
+[[pages]]
+id = "main"
+name = "Wild Fronts"
+items = ["weather_quality", "precipitation_amount", "snow_softness", "rain_wetness", "page:rain", "cloud_amount", "page:air", "page:wind", "page:qa"]
+
+[[pages]]
+id = "rain"
+name = "Rain, puddles & ripples"
+items = ["puddle_amount", "puddle_reflections", "ripple_amount", "rain_detail"]
+
+[[pages]]
+id = "air"
+name = "Fog & arid dust"
+items = ["fog_amount", "fog_ceiling", "sand_amount", "sand_streams"]
+
+[[pages]]
+id = "wind"
+name = "Wind & motion"
+items = ["wind_amount", "front_speed", "rain_variation"]
+
+[[pages]]
+id = "qa"
+name = "QA / demonstration"
+items = ["front_demo", "freeze_weather", "storm_demo", "disable_precipitation"]
+
+[[options]]
+id = "weather_quality"
+name = "Quality"
+description = "Low: 3 mist & 3 dust samples. High: 7 mist & 6 dust samples."
+type = "choice"
+values = ["Low", "High"]
+default = "High"
+
+[[options]]
+id = "precipitation_amount"
+name = "Precipitation visibility"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "snow_softness"
+name = "Snow glow and soft edges"
+type = "float"
+min = 0.0
+max = 1.0
+step = 0.1
+default = 0.8
+
+[[options]]
+id = "rain_wetness"
+name = "Rain wet surface response"
+type = "float"
+min = 0.0
+max = 1.5
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "fog_amount"
+name = "Local fog amount"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "fog_ceiling"
+name = "Fog base altitude"
+description = "Place near the floor of valleys. Desert dust independently follows sand surfaces."
+type = "float"
+min = 48.0
+max = 240.0
+step = 4.0
+default = 76.0
+
+[[options]]
+id = "sand_amount"
+name = "Dry climate dust amount"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.25
+
+[[options]]
+id = "sand_streams"
+name = "Terrain-bound sand streams"
+type = "bool"
+default = true
+
+[[options]]
+id = "wind_amount"
+name = "Wind strength"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.2
+
+[[options]]
+id = "front_speed"
+name = "Weather advection speed"
+type = "float"
+min = 0.0
+max = 3.0
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "rain_variation"
+name = "Precipitation variation"
+type = "float"
+min = 0.0
+max = 1.0
+step = 0.1
+default = 0.8
+
+[[options]]
+id = "front_demo"
+name = "Stronger fog/wind demonstration"
+description = "Only strengthens the effect where supported by the actual biome."
+type = "bool"
+default = false
+
+[[options]]
+id = "freeze_weather"
+name = "Freeze procedural movement"
+type = "bool"
+default = false
+
+[[options]]
+id = "storm_demo"
+name = "Atmospheric strength override"
+description = "QA only: native rain/snow still needs /weather. Dry areas never receive rain."
+type = "choice"
+values = ["Natural", "Clear", "Rain", "Thunder"]
+default = "Natural"
+
+[[options]]
+id = "disable_precipitation"
+name = "QA: hide native rain/snow"
+description = "Return zero alpha from the native weather stage to test exclusive replacement."
+type = "bool"
+default = false
+[[options]]
+id = "cloud_amount"
+name = "Procedural cloud density"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "puddle_amount"
+name = "Ground puddle coverage"
+description = "World-anchored shallow wet patches on exposed level surfaces. Visual only; no water blocks."
+type = "float"
+min = 0.0
+max = 1.5
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "puddle_reflections"
+name = "Puddle reflections (screen-space)"
+description = "Reflect visible scene geometry where possible, sky fallback otherwise. Off-screen reflections are approximated."
+type = "bool"
+default = true
+
+[[options]]
+id = "ripple_amount"
+name = "Raindrop rings"
+type = "float"
+min = 0.0
+max = 2.0
+step = 0.1
+default = 1.0
+
+[[options]]
+id = "rain_detail"
+name = "Rain depth and gust variation"
+type = "float"
+min = 0.0
+max = 1.0
+step = 0.1
+default = 0.85

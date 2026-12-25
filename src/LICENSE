@@ -1,0 +1,37 @@
+Horizon Ultra Weather — Noncommercial Distribution Licence 1.0
+
+Project contributions: Zetnik / Horizon Ultra Weather project.
+This licence covers only original contributions to this project for which the project has permission to grant these rights. It does not replace or restrict the rights independently granted by the upstream MIT licence for Daybreak or other already-MIT-licensed material. The full upstream notice follows below, unchanged.
+
+Permission is granted, without charge, to download and use the official unmodified Horizon Ultra Weather release for personal, noncommercial play, to inspect its published source, and to make modifications privately for personal, noncommercial use. Anyone may share the official unmodified release and its corresponding unmodified source, without charge, with all licence notices and attribution intact.
+
+Without separate written permission from the rights holder, the rights granted here do not extend to selling, charging for, or otherwise commercially distributing the project's covered contributions, or publicly publishing modified copies or derivative packages containing those covered contributions. Private modifications do not need to be published. No restriction here limits the original permissions for underlying MIT-licensed material, including commercial use, modification and redistribution of that material under its own licence.
+
+Registry grant: the Horizon project, its registry maintainers, and their hosting/distribution infrastructure are expressly permitted to inspect the corresponding source, review, archive, copy, host, index, and freely distribute the official unmodified release and source for the Horizon registry and launcher, with attribution and licence notices intact. This permission covers the normal review, mirroring and delivery of these official files.
+
+No endorsement by Horizon, Mojang, Microsoft, or hildlabs is implied. This licence grants no rights in third-party game assets or trademarks.
+
+THE COVERED CONTRIBUTIONS ARE PROVIDED AS IS, WITHOUT WARRANTY TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW. NO LIABILITY IS ACCEPTED TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+
+---- Original Daybreak MIT licence follows verbatim ----
+MIT License
+
+Copyright (c) 2026 hildlabs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
