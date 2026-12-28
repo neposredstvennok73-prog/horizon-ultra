@@ -33,5 +33,10 @@
     "filename": "07-rain-transmission.png",
     "sha256": "FEC188C54D74CA61C98787EF836380F58E5E91B0BB5817C9C6CFE88D808123F8",
     "preview": "Exact RC5 shader hash with separate V8 atlas during transmission A/B; not RC5 + optional V9 combination"
+  },
+  {
+    "filename": "08-end-development.png",
+    "sha256": "6FAA6816787B00DFBE8F09BAA69942C949F07F8D08B06049BFE235055A422D46",
+    "preview": "Owner-approved earlier End development build 9161182C...; genuine native 2560x1440 camera shot, far chunks incomplete, not RC5"
   }
 ]
