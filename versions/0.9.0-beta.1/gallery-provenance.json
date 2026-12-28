@@ -1,0 +1,37 @@
+[
+  {
+    "filename": "01-mushroom-valley.png",
+    "sha256": "8105663B2FA3D8EE8597379AC4F18EE5BB86C7F3CF4A001B0D186183469187AB",
+    "preview": "RC2 native screenshot, scenic reference approved"
+  },
+  {
+    "filename": "02-mushroom-river.png",
+    "sha256": "ABA00E66697DD960F6F777A7047ECC7ECBF40D33584ECC37A2A9219B5F686855",
+    "preview": "RC2 native screenshot, scenic reference approved"
+  },
+  {
+    "filename": "03-birch-bay.png",
+    "sha256": "2D0C8108C47DF035D7353C91779D323A274250CC1166BB5F35501608C8046947",
+    "preview": "RC2 native screenshot, new scenic reference"
+  },
+  {
+    "filename": "04-birch-water.png",
+    "sha256": "29E7C2CAEC7FAF699708838F6D82DB7B85802A512C44C7F0A7F8E7300020D619",
+    "preview": "RC2 native screenshot, new scenic reference"
+  },
+  {
+    "filename": "05-moon-clouds.png",
+    "sha256": "EBCE1CF6B3420512C498DDD51647E3EDCF1ED448145315E35CB5464F2BBFCE91",
+    "preview": "MoonClouds component .7, full moon static"
+  },
+  {
+    "filename": "06-rain-atlas-v9.png",
+    "sha256": "8FC1C52E68AC51718EC7F7944AC432BC15CA02735EFAC956016683E234DC5027",
+    "preview": "RC2 + optional V9 atlas component"
+  },
+  {
+    "filename": "07-rain-transmission.png",
+    "sha256": "FEC188C54D74CA61C98787EF836380F58E5E91B0BB5817C9C6CFE88D808123F8",
+    "preview": "Exact RC5 shader hash with separate V8 atlas during transmission A/B; not RC5 + optional V9 combination"
+  }
+]

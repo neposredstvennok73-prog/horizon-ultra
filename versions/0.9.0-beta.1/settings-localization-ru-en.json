@@ -1,0 +1,1855 @@
+{
+  "schema": "private-label-sidecar-v1",
+  "nativeIntegration": "UNVERIFIED; documentation/optional future UI only, not native manifest fields or an installer",
+  "displayName": "Horizon Ultra",
+  "packId": "horizon_ultra_weather",
+  "version": "0.9.0-beta.1",
+  "categories": [
+    {
+      "id": "light",
+      "ru": "Свет",
+      "en": "Lighting"
+    },
+    {
+      "id": "shadow",
+      "ru": "Тени",
+      "en": "Shadows"
+    },
+    {
+      "id": "water",
+      "ru": "Вода",
+      "en": "Water"
+    },
+    {
+      "id": "atmosphere",
+      "ru": "Атмосфера",
+      "en": "Atmosphere"
+    },
+    {
+      "id": "weather",
+      "ru": "Погода",
+      "en": "Weather"
+    },
+    {
+      "id": "color",
+      "ru": "Цвет",
+      "en": "Color"
+    },
+    {
+      "id": "performance",
+      "ru": "Производительность",
+      "en": "Performance"
+    }
+  ],
+  "options": [
+    {
+      "id": "motion_blur",
+      "category": "performance",
+      "ru": "Размытие движения",
+      "en": "Motion blur",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 0,
+        "Ultra": 0,
+        "Cinematic": 0
+      },
+      "descriptionEn": "Camera shutter strength. Zero disables blur.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "water_optics",
+      "category": "water",
+      "ru": "Оптика под водой",
+      "en": "Underwater light",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Depth-dependent underwater absorption, animated focusing and shadow-tested solar shafts. Zero leaves basic engine water fog.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "aurora",
+      "category": "atmosphere",
+      "ru": "Северное сияние",
+      "en": "Northern lights",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Rare auroral activity in cold snowy regions on clear dark nights, softly fading in and out."
+    },
+    {
+      "id": "aurora_power",
+      "category": "atmosphere",
+      "ru": "Яркость сияния",
+      "en": "Aurora intensity",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Strength of the polar curtains.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "meteors",
+      "category": "atmosphere",
+      "ru": "Падающие звёзды",
+      "en": "Shooting stars",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Rare deterministic shooting stars during clear nights; not an always-on effect."
+    },
+    {
+      "id": "star_point_stability",
+      "category": "atmosphere",
+      "ru": "Чёткость звёзд",
+      "en": "Stable sharp star points",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Preserve the original sky's tiny star PSF across real world-cell borders. High+ Overworld only, no sharpen, no artificial twinkling. Off retains R23c.",
+      "descriptionRu": "Стабильное положение отдельных звёзд на ночном небе обычного мира.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "star_point_radiance",
+      "category": "atmosphere",
+      "ru": "Контраст звёзд",
+      "en": "Resolved star point contrast",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Pixel-integrated compact original star cores, brighter magnitude-ranked points. High+ Overworld only; background, moon, rare meteors and galaxy dust unchanged. Off retains StellarPoints V2.",
+      "descriptionRu": "Контраст отдельных звёзд без общего высветления неба.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "end_surface_light",
+      "category": "light",
+      "ru": "Освещение блоков Энда",
+      "en": "End material lighting",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Cool diffuse galaxy fill, warm disk incidence, restrained rough dielectric response of exact End stone and obsidian. Zero keeps the earlier material response.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "end_visibility",
+      "category": "atmosphere",
+      "ru": "Видимость в Энде",
+      "en": "End terrain visibility",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Extend short End environment fog only, preserving its color, start, render-distance/height fade and vision effects. Zero keeps native fog.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "end_lens_detail",
+      "category": "atmosphere",
+      "ru": "Детализация линзы чёрной дыры",
+      "en": "Detailed accretion lens",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Second-order bent-ray integration, hotter structured near-side disk and restrained secondary image; preserves the older lens at zero."
+    },
+    {
+      "id": "end_dark_sky",
+      "category": "atmosphere",
+      "ru": "Тёмное небо Энда",
+      "en": "Natural dark End starfield",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Near-black starfield with faint neutral cool dust; removes purple sky wash while retaining the lensed accretion disk, native bright beams and the old End style when off."
+    },
+    {
+      "id": "end_concept_style",
+      "category": "atmosphere",
+      "ru": "Кинематографичный Энд",
+      "en": "Cinematic End material and thin disk",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Narrower real orbital inclination/radial emission and warm approaching-side disk light on End stone and dark obsidian; no claimed cast shadow unless actual native map direction matches. Off keeps previous End look."
+    },
+    {
+      "id": "end_far_atmosphere",
+      "category": "atmosphere",
+      "ru": "Дальняя атмосфера Энда",
+      "en": "Natural far End atmosphere",
+      "type": "bool",
+      "default": false,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 0,
+        "Ultra": 0,
+        "Cinematic": 0
+      },
+      "descriptionEn": "Opt-in sparse neutral-cool optical tail on real opaque solids in the cinematic End. Retains the native terminal render fade, actual texture, solid silhouette, and special vision behavior. Off is the previous End."
+    },
+    {
+      "id": "starlight",
+      "category": "atmosphere",
+      "ru": "Звёзды и Млечный Путь",
+      "en": "Stars",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "World-oriented rotating star field and structured Milky Way.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "moonlight",
+      "category": "light",
+      "ru": "Лунный свет",
+      "en": "Moonlight",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Lunar phase and cool directional night light outdoors.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "end_singularity",
+      "category": "atmosphere",
+      "ru": "Сингулярность Края",
+      "en": "End black hole",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Lensed accretion disk above the southern horizon of the End."
+    },
+    {
+      "id": "hole_size",
+      "category": "atmosphere",
+      "ru": "Размер сингулярности",
+      "en": "Black hole size",
+      "type": "float",
+      "default": 0.72,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 0.72,
+        "Ultra": 0.72,
+        "Cinematic": 0.72
+      },
+      "descriptionEn": "Apparent angular size of the black hole.",
+      "min": 0.5,
+      "max": 1.6,
+      "step": 0.05
+    },
+    {
+      "id": "summit_quality",
+      "category": "performance",
+      "ru": "Уровень эффектов",
+      "en": "Overall quality",
+      "type": "choice",
+      "default": "High",
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 2,
+        "Ultra": 3,
+        "Cinematic": 4
+      },
+      "descriptionEn": "Effect quality tier only. To apply all settings, explicitly import the matching numeric profile. Raster only; Cinematic costs more shadows, clouds and volume samples.",
+      "descriptionRu": "Выбирает только уровень эффектов. Чтобы применить все настройки, отдельно импортируйте числовой профиль. Только растеризация; Кинематографичный повышает стоимость теней, облаков и объёмного света.",
+      "values": [
+        {
+          "index": 0,
+          "en": "Potato",
+          "ru": "Картофельный"
+        },
+        {
+          "index": 1,
+          "en": "Balanced",
+          "ru": "Сбалансированный"
+        },
+        {
+          "index": 2,
+          "en": "High",
+          "ru": "Высокий"
+        },
+        {
+          "index": 3,
+          "en": "Ultra",
+          "ru": "Ультра"
+        },
+        {
+          "index": 4,
+          "en": "Cinematic",
+          "ru": "Кинематографичный"
+        }
+      ]
+    },
+    {
+      "id": "cloud_cover",
+      "category": "atmosphere",
+      "ru": "Облачность",
+      "en": "Cloud cover",
+      "type": "float",
+      "default": 0.6,
+      "presetValues": {
+        "Potato": 0.6,
+        "Balanced": 0.6,
+        "High": 0.6,
+        "Ultra": 0.6,
+        "Cinematic": 0.6
+      },
+      "descriptionEn": "Main cloud amount plus high ice-cloud layers. Zero clears both.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.02
+    },
+    {
+      "id": "cloud_depth",
+      "category": "atmosphere",
+      "ru": "Плотность облаков",
+      "en": "Optical depth",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "How much sunlight is absorbed through cloud banks.",
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "cloud_wind",
+      "category": "atmosphere",
+      "ru": "Скорость облаков",
+      "en": "Cloud wind",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Advection speed. Zero freezes the clouds and their shadows.",
+      "min": 0.0,
+      "max": 3.0,
+      "step": 0.1
+    },
+    {
+      "id": "cloud_shade",
+      "category": "atmosphere",
+      "ru": "Тени облаков",
+      "en": "Cloud shadows",
+      "type": "float",
+      "default": 0.8,
+      "presetValues": {
+        "Potato": 0.8,
+        "Balanced": 0.8,
+        "High": 0.8,
+        "Ultra": 0.8,
+        "Cinematic": 0.8
+      },
+      "descriptionEn": "Moving soft shade on sunlit terrain.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "cloud_altitude",
+      "category": "atmosphere",
+      "ru": "Высота облаков",
+      "en": "Cloud base",
+      "type": "float",
+      "default": 342.0,
+      "presetValues": {
+        "Potato": 342.0,
+        "Balanced": 342.0,
+        "High": 342.0,
+        "Ultra": 342.0,
+        "Cinematic": 342.0
+      },
+      "descriptionEn": "Height above world zero in blocks.",
+      "min": 262.0,
+      "max": 502.0,
+      "step": 5.0
+    },
+    {
+      "id": "cloud_relief",
+      "category": "atmosphere",
+      "ru": "Рельеф облаков",
+      "en": "Silver lining",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Volume shape, light scattering and illuminated edges.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "valley_mist",
+      "category": "atmosphere",
+      "ru": "Дымка в долинах",
+      "en": "Valley mist",
+      "type": "float",
+      "default": 0.68,
+      "presetValues": {
+        "Potato": 0.68,
+        "Balanced": 0.68,
+        "High": 0.68,
+        "Ultra": 0.68,
+        "Cinematic": 0.68
+      },
+      "descriptionEn": "Ground-hugging banks of mist below the ridges.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "mist_height",
+      "category": "atmosphere",
+      "ru": "Высота дымки",
+      "en": "Mist ceiling",
+      "type": "float",
+      "default": 155.0,
+      "presetValues": {
+        "Potato": 155.0,
+        "Balanced": 155.0,
+        "High": 155.0,
+        "Ultra": 155.0,
+        "Cinematic": 155.0
+      },
+      "descriptionEn": "Mist ceiling for Kontur. The Overworld uses a lower bank near sea level.",
+      "min": 60.0,
+      "max": 260.0,
+      "step": 5.0
+    },
+    {
+      "id": "canopy_light",
+      "category": "light",
+      "ru": "Свет под кронами",
+      "en": "Canopy light",
+      "type": "float",
+      "default": 0.88,
+      "presetValues": {
+        "Potato": 0.88,
+        "Balanced": 0.88,
+        "High": 0.88,
+        "Ultra": 0.88,
+        "Cinematic": 0.88
+      },
+      "descriptionEn": "Soft bounce and scattered daylight on shaded trees and the forest floor.",
+      "min": 0.0,
+      "max": 1.6,
+      "step": 0.05
+    },
+    {
+      "id": "contact_shade",
+      "category": "shadow",
+      "ru": "Контактные тени",
+      "en": "Contact shade",
+      "type": "float",
+      "default": 0.7,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.32,
+        "High": 0.52,
+        "Ultra": 0.55,
+        "Cinematic": 0.58
+      },
+      "descriptionEn": "Local contact shadows and occlusion; quality tier controls availability.",
+      "descriptionRu": "Локальные контактные тени и окклюзия. Доступность зависит от уровня эффектов.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "shadows",
+      "category": "shadow",
+      "ru": "Тени",
+      "en": "Shadows",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Sample terrain shadow maps on supported quality tiers; Potato disables the shadow pass.",
+      "descriptionRu": "Карты теней рельефа на поддерживаемых уровнях. Картофельный отключает проход теней."
+    },
+    {
+      "id": "shadow_detail",
+      "category": "performance",
+      "ru": "Разрешение теней",
+      "en": "Shadow detail",
+      "type": "choice",
+      "default": "1536",
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 2,
+        "Cinematic": 3
+      },
+      "descriptionEn": "The shadow map's size in texels: sharper shadows from a finer map, at more cost.",
+      "values": [
+        {
+          "index": 0,
+          "en": "1024",
+          "ru": "1024"
+        },
+        {
+          "index": 1,
+          "en": "1536",
+          "ru": "1536"
+        },
+        {
+          "index": 2,
+          "en": "2048",
+          "ru": "2048"
+        },
+        {
+          "index": 3,
+          "en": "4096",
+          "ru": "4096"
+        }
+      ]
+    },
+    {
+      "id": "shadow_range",
+      "category": "performance",
+      "ru": "Дальность теней",
+      "en": "Shadow distance",
+      "type": "choice",
+      "default": "64",
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 2,
+        "Cinematic": 3
+      },
+      "descriptionEn": "How far from you, in blocks, things cast shadows. The terrain drawn into the map grows with its square.",
+      "values": [
+        {
+          "index": 0,
+          "en": "48",
+          "ru": "48"
+        },
+        {
+          "index": 1,
+          "en": "64",
+          "ru": "64"
+        },
+        {
+          "index": 2,
+          "en": "96",
+          "ru": "96"
+        },
+        {
+          "index": 3,
+          "en": "160",
+          "ru": "160"
+        }
+      ]
+    },
+    {
+      "id": "shadow_softness",
+      "category": "shadow",
+      "ru": "Мягкость теней",
+      "en": "Shadow edges",
+      "type": "choice",
+      "default": "Very soft",
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 2,
+        "Cinematic": 2
+      },
+      "descriptionEn": "Upper limit for quality-dependent shadow-map filtering; higher settings may cost more.",
+      "descriptionRu": "Предельная фильтрация карты теней с учётом уровня качества. Выше — потенциально дороже.",
+      "values": [
+        {
+          "index": 0,
+          "en": "Sharp",
+          "ru": "Резкие"
+        },
+        {
+          "index": 1,
+          "en": "Soft",
+          "ru": "Мягкие"
+        },
+        {
+          "index": 2,
+          "en": "Very soft",
+          "ru": "Очень мягкие"
+        }
+      ]
+    },
+    {
+      "id": "sun_strength",
+      "category": "light",
+      "ru": "Солнечный свет",
+      "en": "Sunlight",
+      "type": "float",
+      "default": 0.94,
+      "presetValues": {
+        "Potato": 0.94,
+        "Balanced": 0.94,
+        "High": 0.94,
+        "Ultra": 0.94,
+        "Cinematic": 0.94
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "ambient_strength",
+      "category": "light",
+      "ru": "Рассеянный свет",
+      "en": "Sky light",
+      "type": "float",
+      "default": 0.98,
+      "presetValues": {
+        "Potato": 0.98,
+        "Balanced": 0.98,
+        "High": 0.98,
+        "Ultra": 0.98,
+        "Cinematic": 0.98
+      },
+      "descriptionEn": "The light from the sky in the shade.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "block_light_strength",
+      "category": "light",
+      "ru": "Свет блоков",
+      "en": "Block light",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Torches, lanterns, glowstone and lava.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "colored_lights",
+      "category": "light",
+      "ru": "Цветной свет",
+      "en": "Coloured light",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Soul fire blue, redstone red, copper green."
+    },
+    {
+      "id": "relight_entities",
+      "category": "light",
+      "ru": "Освещение сущностей",
+      "en": "Mob shadows",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Mobs, chests and particles take the sun's shadow and the sky's light like terrain does."
+    },
+    {
+      "id": "screen_reflections",
+      "category": "water",
+      "ru": "Экранные отражения воды",
+      "en": "Screen-space water reflections",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Water reflects what is on the screen, and the sky where the screen ends. No extra pass: it costs a few texture reads per pixel of water.",
+      "descriptionRu": "Отражение видимой на экране геометрии воды с подстановкой неба за границами экрана."
+    },
+    {
+      "id": "water_readability",
+      "category": "water",
+      "ru": "Живая отражающая вода",
+      "en": "Living reflective water",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 0.7,
+        "Ultra": 0.7,
+        "Cinematic": 0.7
+      },
+      "descriptionEn": "World-space resolved water slopes, bounded angle-correct planar mirror deformation, local roughness and real shallow refraction. Requires Planar water mirror and High+ on the selected standing-water plane. Off retains the previous optics.",
+      "descriptionRu": "Наклоны поверхности, деформация плоского отражения, локальная шероховатость и реальная рефракция мелководья. Требует плоского отражения и высокого качества или выше на выбранной плоскости стоячей воды.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "mirror_coverage_refine",
+      "category": "water",
+      "ru": "Чёткость отражённых силуэтов",
+      "en": "Mirror silhouette clarity",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Coverage-aware native planar mirror reconstruction for solid terrain over sky. Requires Planar water mirror; no new reflected geometry. Off retains R23c.",
+      "descriptionRu": "Уточнение силуэтов доступной отражённой геометрии. Требует плоского отражения воды; не добавляет отсутствующую геометрию.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "reflections",
+      "category": "water",
+      "ru": "Плоское отражение воды",
+      "en": "Planar water mirror",
+      "type": "bool",
+      "default": false,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Actual half-resolution reflected nearby terrain around one selected standing-water plane, including available off-screen geometry. No full ray tracing; unavailable geometry is not reconstructed. More CPU/GPU cost.",
+      "descriptionRu": "Реальное отражение доступного ландшафта в половинном разрешении около одной выбранной плоскости стоячей воды, включая часть геометрии за экраном. Это не полная трассировка лучей; недоступная геометрия не восстанавливается. Дополнительная нагрузка CPU/GPU."
+    },
+    {
+      "id": "water_waves",
+      "category": "water",
+      "ru": "Волны воды",
+      "en": "Waves",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      }
+    },
+    {
+      "id": "water_clarity",
+      "category": "water",
+      "ru": "Прозрачность воды",
+      "en": "Water clarity",
+      "type": "float",
+      "default": 0.5,
+      "presetValues": {
+        "Potato": 0.5,
+        "Balanced": 0.5,
+        "High": 0.5,
+        "Ultra": 0.5,
+        "Cinematic": 0.5
+      },
+      "descriptionEn": "Optical visibility through water: shallow substrates retain their detail and deeper water absorbs red light first.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "waving",
+      "category": "weather",
+      "ru": "Движение растений",
+      "en": "Waving plants",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      }
+    },
+    {
+      "id": "wave_strength",
+      "category": "weather",
+      "ru": "Амплитуда растений",
+      "en": "Wind",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 0.65,
+        "Balanced": 0.85,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 3.0,
+      "step": 0.1
+    },
+    {
+      "id": "sky_style",
+      "category": "atmosphere",
+      "ru": "Атмосфера неба",
+      "en": "Sky colour",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Blend the spectral sky with the native sky.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "god_rays",
+      "category": "atmosphere",
+      "ru": "Объёмные лучи",
+      "en": "Sun rays",
+      "type": "float",
+      "default": 0.55,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.32,
+        "High": 0.55,
+        "Ultra": 0.65,
+        "Cinematic": 0.72
+      },
+      "descriptionEn": "Geometry-shadowed nearby shafts and cloud-shadow crepuscular rays in the actual sky. Potato disables both.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "id": "sun_glare",
+      "category": "atmosphere",
+      "ru": "Ореол солнца",
+      "en": "Sun glare",
+      "type": "float",
+      "default": 0.1,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.1,
+        "High": 0.1,
+        "Ultra": 0.1,
+        "Cinematic": 0.1
+      },
+      "descriptionEn": "Gentle halo around bright sunlit gaps.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "id": "haze",
+      "category": "atmosphere",
+      "ru": "Дальняя дымка",
+      "en": "Haze",
+      "type": "float",
+      "default": 0.3,
+      "presetValues": {
+        "Potato": 0.3,
+        "Balanced": 0.3,
+        "High": 0.3,
+        "Ultra": 0.3,
+        "Cinematic": 0.3
+      },
+      "descriptionEn": "Air between you and distant land, warm toward the sun.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "id": "bloom",
+      "category": "color",
+      "ru": "Свечение света",
+      "en": "Bloom",
+      "type": "float",
+      "default": 0.065,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.035,
+        "High": 0.065,
+        "Ultra": 0.075,
+        "Cinematic": 0.08
+      },
+      "descriptionEn": "The soft glow around bright things.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "id": "exposure",
+      "category": "color",
+      "ru": "Экспозиция",
+      "en": "Exposure",
+      "type": "float",
+      "default": 0.91,
+      "presetValues": {
+        "Potato": 0.91,
+        "Balanced": 0.91,
+        "High": 0.91,
+        "Ultra": 0.91,
+        "Cinematic": 0.91
+      },
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "contrast",
+      "category": "color",
+      "ru": "Контраст",
+      "en": "Contrast",
+      "type": "float",
+      "default": 0.025,
+      "presetValues": {
+        "Potato": 0.025,
+        "Balanced": 0.025,
+        "High": 0.025,
+        "Ultra": 0.025,
+        "Cinematic": 0.025
+      },
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.02
+    },
+    {
+      "id": "saturation",
+      "category": "color",
+      "ru": "Насыщенность",
+      "en": "Saturation",
+      "type": "float",
+      "default": 0.88,
+      "presetValues": {
+        "Potato": 0.88,
+        "Balanced": 0.88,
+        "High": 0.88,
+        "Ultra": 0.88,
+        "Cinematic": 0.88
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "id": "vignette",
+      "category": "color",
+      "ru": "Виньетка",
+      "en": "Vignette",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "detail_strength",
+      "category": "color",
+      "ru": "Резкость деталей",
+      "en": "Texture detail",
+      "type": "float",
+      "default": 0.4,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.25,
+        "High": 0.4,
+        "Ultra": 0.45,
+        "Cinematic": 0.5
+      },
+      "descriptionEn": "Subtle edge contrast for Ultra. Zero turns it off.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "precipitation_amount",
+      "category": "weather",
+      "ru": "Интенсивность осадков",
+      "en": "Precipitation visibility",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "snow_softness",
+      "category": "weather",
+      "ru": "Мягкость снега",
+      "en": "Snow glow and soft edges",
+      "type": "float",
+      "default": 0.8,
+      "presetValues": {
+        "Potato": 0.8,
+        "Balanced": 0.8,
+        "High": 0.8,
+        "Ultra": 0.8,
+        "Cinematic": 0.8
+      },
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "rain_wetness",
+      "category": "weather",
+      "ru": "Влажность земли",
+      "en": "Rain wet surface response",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Rain wetting of exposed stone, soil, timber and foliage; smooth engine wetness and material response, sheltered areas dry. Separate from puddle amount.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.1
+    },
+    {
+      "id": "fog_amount",
+      "category": "weather",
+      "ru": "Локальный туман",
+      "en": "Local fog amount",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "fog_ceiling",
+      "category": "weather",
+      "ru": "Высота тумана",
+      "en": "Fog base altitude",
+      "type": "float",
+      "default": 76.0,
+      "presetValues": {
+        "Potato": 76.0,
+        "Balanced": 76.0,
+        "High": 76.0,
+        "Ultra": 76.0,
+        "Cinematic": 76.0
+      },
+      "descriptionEn": "Place near the floor of valleys. Desert dust independently follows sand surfaces.",
+      "min": 48.0,
+      "max": 240.0,
+      "step": 4.0
+    },
+    {
+      "id": "sand_amount",
+      "category": "weather",
+      "ru": "Песчаные потоки",
+      "en": "Dry climate dust amount",
+      "type": "float",
+      "default": 1.25,
+      "presetValues": {
+        "Potato": 1.25,
+        "Balanced": 1.25,
+        "High": 1.25,
+        "Ultra": 1.25,
+        "Cinematic": 1.25
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "sand_streams",
+      "category": "weather",
+      "ru": "Песок над землёй",
+      "en": "Terrain-bound sand streams",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      }
+    },
+    {
+      "id": "wind_amount",
+      "category": "weather",
+      "ru": "Сила ветра",
+      "en": "Wind strength",
+      "type": "float",
+      "default": 1.2,
+      "presetValues": {
+        "Potato": 1.2,
+        "Balanced": 1.2,
+        "High": 1.2,
+        "Ultra": 1.2,
+        "Cinematic": 1.2
+      },
+      "descriptionEn": "Climate gust strength, combined with plant wave strength.",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "front_speed",
+      "category": "weather",
+      "ru": "Скорость фронтов",
+      "en": "Weather advection speed",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 3.0,
+      "step": 0.1
+    },
+    {
+      "id": "rain_variation",
+      "category": "weather",
+      "ru": "Разнообразие капель",
+      "en": "Precipitation variation",
+      "type": "float",
+      "default": 0.8,
+      "presetValues": {
+        "Potato": 0.8,
+        "Balanced": 0.8,
+        "High": 0.8,
+        "Ultra": 0.8,
+        "Cinematic": 0.8
+      },
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "cloud_amount",
+      "category": "atmosphere",
+      "ru": "Штормовые облака",
+      "en": "Weather front cloud density",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "puddle_amount",
+      "category": "water",
+      "ru": "Площадь луж",
+      "en": "Ground puddle coverage",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "World-anchored shallow wet patches on exposed level surfaces. Visual only; no water blocks.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.1
+    },
+    {
+      "id": "puddle_reflections",
+      "category": "water",
+      "ru": "Отражения в лужах",
+      "en": "Puddle reflections (screen-space)",
+      "type": "bool",
+      "default": true,
+      "presetValues": {
+        "Potato": 1,
+        "Balanced": 1,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Reflect visible scene geometry where possible, sky fallback otherwise. Off-screen reflections are approximated."
+    },
+    {
+      "id": "ripple_amount",
+      "category": "water",
+      "ru": "Рябь капель",
+      "en": "Raindrop rings",
+      "type": "float",
+      "default": 1.0,
+      "presetValues": {
+        "Potato": 1.0,
+        "Balanced": 1.0,
+        "High": 1.0,
+        "Ultra": 1.0,
+        "Cinematic": 1.0
+      },
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "id": "rain_detail",
+      "category": "weather",
+      "ru": "Детали дождя",
+      "en": "Rain depth and gust variation",
+      "type": "float",
+      "default": 0.85,
+      "presetValues": {
+        "Potato": 0.45,
+        "Balanced": 0.7,
+        "High": 0.85,
+        "Ultra": 0.9,
+        "Cinematic": 1.0
+      },
+      "descriptionEn": "Native raindrop depth and gust variation.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "volume_reach",
+      "category": "performance",
+      "ru": "Дальность объёмного света",
+      "en": "Volumetric light reach",
+      "type": "float",
+      "default": 64.0,
+      "presetValues": {
+        "Potato": 16,
+        "Balanced": 40,
+        "High": 64,
+        "Ultra": 80,
+        "Cinematic": 96
+      },
+      "descriptionEn": "World-space geometry-shadowed volume, in blocks.",
+      "min": 16.0,
+      "max": 96.0,
+      "step": 8.0
+    },
+    {
+      "id": "material_detail",
+      "category": "performance",
+      "ru": "Детализация материалов",
+      "en": "Surface micro-detail",
+      "type": "float",
+      "default": 0.78,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.4,
+        "High": 0.78,
+        "Ultra": 0.92,
+        "Cinematic": 1.1
+      },
+      "descriptionEn": "Real LabPBR normal maps when available; otherwise local sprite relief and roughness.",
+      "min": 0.0,
+      "max": 1.5,
+      "step": 0.1
+    },
+    {
+      "id": "vegetation_softness",
+      "category": "light",
+      "ru": "Мягкость света на растениях",
+      "en": "Vegetation light softness",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional material-local compression of strong direct/wet highlights on native foliage and bamboo stalk, with modest real-shadow form in the middle canopy. Recommended 0.60, zero preserves original lighting. No texture, alpha, geometry or global contrast changes.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "natural_light",
+      "category": "light",
+      "ru": "Естественные цвета листвы",
+      "en": "Natural foliage and sun",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Selective excessive-green pigment compression and gentle contrast from actual sun visibility. Zero preserves baseline. Recommended 0.60. No global exposure or saturation change.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "natural_sky_light",
+      "category": "atmosphere",
+      "ru": "Золотистый свет облаков",
+      "en": "Natural golden cloud light",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional directional low-sun cloud lighting, only along existing illuminated density paths on High or above. Zero preserves baseline. Recommended 0.60; leaves the clear sky and cloud opacity unchanged.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "distance_atmosphere",
+      "category": "atmosphere",
+      "ru": "Баланс дальней дымки",
+      "en": "Distant aerial overlap balance",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional reduction of duplicate material/composite aerial veil on actual opaque outdoor terrain only in the intermediate native fog range. Recommended 0.65; zero unchanged. Does not blur terrain, alter clear sky, storms or far clip.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "distant_light_balance",
+      "category": "light",
+      "ru": "Баланс дальнего солнечного света",
+      "en": "Distant terrain sunlight balance",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional attenuation of enhanced terrain sun response only beyond the actual shadow map and at least 80 blocks. Recommended 0.70. Zero preserves existing lighting. No exposure or haze change.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "visible_waves",
+      "category": "water",
+      "ru": "Выраженность волн",
+      "en": "Visible physical water waves",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional stronger resolved nonperiodic open-water normals driving actual reflection, refraction, Fresnel and sun glint. Default 0 preserves baseline; recommended test 0.60. Close, covered, underwater, side and horizon paths are protected.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "far_surface_detail",
+      "category": "water",
+      "ru": "Рябь на средней дистанции",
+      "en": "Middle-distance water ripples",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional footprint-limited intermediate-scale reflection normal and physically weighted Fresnel mix, only open top water at 28-110 blocks. Zero preserves R13. Recommended test 0.60; use broad distant reflection at 0.35. No geometry/refraction/shadow edits.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "far_water",
+      "category": "water",
+      "ru": "Детали далёких отражений",
+      "en": "Distant water reflection detail",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional distance-filtered broad wave slopes and curved-shell cloud reflection optical length on distant open top water. Zero preserves original. Recommended 0.65. No changes to close water, underwater, shadows or refraction.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "contact_shadow_refine",
+      "category": "shadow",
+      "ru": "Точность контактных теней",
+      "en": "Contact shadow refinement",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Adaptive fine-terrain shadow footprint/bias and reuse of resolved screen/RT contact. No extra rays or AO pass. Zero original, recommended 0.60; inspect contact and acne in native test.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "foliage_diffuse",
+      "category": "light",
+      "ru": "Рассеивание света листвой",
+      "en": "Wrapped foliage lighting",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional material-ID leaf/plant diffuse wrap and restrained existing backlight transmission. Lighting normal only, no geometry/alpha/texture changes. Zero original, recommended 0.50.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "water_depth_refine",
+      "category": "water",
+      "ru": "Учёт толщины слоя воды",
+      "en": "Physical water thickness",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional actual depth behind water, refracted slab thickness and depth-coherent Beer-Lambert footprint sampling; solar-path caustic attenuation. Default 0 preserves baseline. Recommended independent test 0.70. Open top middle water only.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "water_ggx",
+      "category": "water",
+      "ru": "Солнечные блики на воде",
+      "en": "Physical water sun glint",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional GGX/Smith dielectric sun lobe with actual interface visibility, finite footprint roughness and unchanged radiance cap. Default 0 preserves baseline. Recommended independent test 0.55.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "cloud_light_fill",
+      "category": "atmosphere",
+      "ru": "Рассеянный свет облаков",
+      "en": "Daylight cloud scattering fill",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional bounded cloud light diffusion using the existing optical path, High and above. Zero preserves baseline. Cloud shape, density, motion and shadows unchanged.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "distance_sky_scatter",
+      "category": "atmosphere",
+      "ru": "Рассеяние дальнего света неба",
+      "en": "Distant spectral sky scattering",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional outdoor height-dependent aerial radiance using the real sky and solar angle, beyond 72 blocks only. Zero preserves baseline. No foreground, caves, liquids, storm or far-clip overlay.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "bloom_wide",
+      "category": "color",
+      "ru": "Широкое свечение источников",
+      "en": "Wide emissive glow",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional broad smooth colored halo around visible tagged HDR emitters only. Recommended 0.65; zero preserves R15. No extra sky or daylight glow. Uses existing Bloom intensity.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "distant_softness",
+      "category": "performance",
+      "ru": "Сглаживание далёких блоков",
+      "en": "Distant terrain anti-aliasing",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0.0,
+        "Balanced": 0.0,
+        "High": 0.0,
+        "Ultra": 0.0,
+        "Cinematic": 0.0
+      },
+      "descriptionEn": "Optional adaptive 1-2 pixel, depth/normal-aware terrain softening beyond 72 blocks. Recommended 0.35; 0 leaves original lighting unchanged. No sky, water or foreground blur.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "grass_detail",
+      "category": "shadow",
+      "ru": "Детализация освещения травы",
+      "en": "Cinematic grass contact lighting",
+      "type": "bool",
+      "default": false,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 0,
+        "Ultra": 0,
+        "Cinematic": 0
+      },
+      "descriptionEn": "Optional close-range Cinematic raster contact and shadow-map lighting for the grass geometry companion; no hardware ray queries. Off preserves the original lighting.",
+      "descriptionRu": "Опциональное растровое контактное освещение травы вблизи и свет по карте теней, только на кинематографичном уровне и с отдельной геометрией травы. Без аппаратной трассировки."
+    },
+    {
+      "id": "eye_adaptation",
+      "category": "color",
+      "ru": "Адаптация глаза",
+      "en": "Eye adaptation",
+      "type": "float",
+      "default": 0.8,
+      "presetValues": {
+        "Potato": 0.8,
+        "Balanced": 0.8,
+        "High": 0.8,
+        "Ultra": 0.8,
+        "Cinematic": 0.8
+      },
+      "descriptionEn": "Temporal brightness metering from the actual view; 0 disables, gradual bright/dark transitions.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "nether_radiance",
+      "category": "light",
+      "ru": "Свечение лавы в Незере",
+      "en": "Nether local lava radiance",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Private opt-in native block illumination and visible-lava geometry-owned raster diffuse/finite hot-medium approximation. Original animated lava texture and UVs unchanged. Zero retains R23i baseline.",
+      "descriptionRu": "Локальное рассеянное освещение реальной видимой лавой и ограниченная растровая имитация горячей среды. Оригинальная анимация и текстура лавы сохраняются. Ноль сохраняет прежний эффект.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "id": "nether_sea_optics",
+      "category": "light",
+      "ru": "Горячий воздух над лавовым морем",
+      "en": "Nether lava sea heat optics",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Private opt-in bounded actual horizontal lava emission and ray clipped hot air. Sparse or vertical lava scenes retain original radiance; no texture or UV change.",
+      "descriptionRu": "Ограниченное отражение излучения реальной горизонтальной лавы и горячий воздух в пределах видимого луча. Редкие и вертикальные источники сохраняют прежнее свечение; текстура лавы не меняется.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 1.0
+    },
+    {
+      "id": "lunar_cloud_light",
+      "category": "atmosphere",
+      "ru": "Лунное освещение облаков",
+      "en": "Moon cloud illumination",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 0.7,
+        "Ultra": 0.7,
+        "Cinematic": 0.7
+      },
+      "descriptionEn": "Opt-in local cloud source using the actual moon direction, phase, and bounded curved cloud-density optical path. Existing cloud opacity, ambient and star field are unchanged. High+ Overworld only. Zero preserves previous cloud lighting.",
+      "descriptionRu": "Локальный лунный свет использует реальное направление, фазу Луны и оптическую плотность облаков. Прозрачность облаков, фоновый свет и звёзды не меняются. Только обычный мир, высокое качество и выше. Ноль сохраняет прежнее освещение.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    },
+    {
+      "id": "rain_visibility_transmission",
+      "category": "weather",
+      "ru": "Прозрачность дождевой дымки",
+      "en": "Rain transmission",
+      "type": "float",
+      "default": 0.0,
+      "presetValues": {
+        "Potato": 0,
+        "Balanced": 0,
+        "High": 1,
+        "Ultra": 1,
+        "Cinematic": 1
+      },
+      "descriptionEn": "Daylight rain only: preserves the local near fog and softly limits excessive accumulated distant mist, so terrain and actual water reflections remain readable. Native fog and all other media are unchanged. Off preserves original behavior.",
+      "descriptionRu": "Только дневной дождь: сохраняет ближнюю дымку и плавно ограничивает чрезмерную плотность дальнего тумана, чтобы были видны рельеф и настоящие отражения воды. Нативный туман и остальные среды не меняются. Ноль сохраняет прежнее поведение.",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1
+    }
+  ]
+}
